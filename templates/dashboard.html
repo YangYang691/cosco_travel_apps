@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Page Title -->
+    <title>Dashboard</title>
+    <!-- Css for the icon in the section title -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Css for dashboard page -->
+    <link rel="stylesheet" href="/static/Css/dashboard.css">
+    <!-- Css for mobile view and navigation bar layout -->
+    <link rel="stylesheet" href="/static/Css/frame.css">
+</head>
+
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <!-- <p>🚀 Flash messages found!</p> Debug -->
+            <ul class="flashes">
+            {% for category, message in messages %}
+                <li class="flash-message {{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <!-- <p>❌ No flash messages</p> Debug -->
+        {% endif %}
+    {% endwith %}
+    <!-- Navigation bar -->
+    <header class="navbar">
+        <!-- COSCO logo image, from the link -->
+        <div class="logo">
+            <img src="https://brandlogos.net/wp-content/uploads/2024/03/cosco-logo_brandlogos.net_t6uiu.png"
+                alt="COSCO Shipping Lines">
+        </div>
+
+        <!-- Menu button for mobile -->
+        <button class="menu-toggle" id="menuToggle">&#9776;</button>
+
+        <!-- Navigation links -->
+        <nav class="nav-links" id="navLinks">
+            <a href="/dashboard.html">Home</a>
+            <a href="/History.html" id="approval-link">History</a>
+            <a href="#" style="display: none;">Setting</a>
+            <div class="dropdown">
+                <a class="dropdown-toggle">My Account</a>
+                <div class="dropdown-menu">
+                    <a href="/reset-password">Reset Password</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="dashboard">
+        <!-- Dashboard Left side -->
+        <section class="dashboard-left">
+            <div class="notification">
+                <div class="card"><i class="fa fa-bell"></i> Notification</div>
+                <!-- This is the container where notifications will be injected -->
+                <div id="notificationList" class="notification-list"></div>
+            </div>           
+
+            <!-- History Section -->
+            <div class="history">
+                <!-- History icon and title -->
+                <div class="card"><i class="fa fa-history"></i> Approval Request</div>
+
+                <!-- History list -->
+                <div class="history-list" id="historyList">
+                    <!-- History item -->
+                    <script>
+                        async function loadHistory() {
+                            const res = await fetch('/api/history');
+                            const data = await res.json();
+                            const container = document.getElementById('historyList');
+                            container.innerHTML = ''; // Clear existing
+                    
+                            data.forEach(item => {
+                                const a = document.createElement('a');
+                                a.href = `list.html?id=${item.id}`; // Link to detail page with application ID
+                                a.className = 'history-link'; // Optional: for styling
+                    
+                                a.innerHTML = `
+                                    <div class="history-item">
+                                        <div class="history-icon"><i class="fa ${item.icon}"></i></div>
+                                        <div class="history-content">
+                                            <p class="history-text">${item.text}</p>
+                                            <span class="history-time">${item.time}</span>
+                                        </div>
+                                    </div>
+                                `;
+                    
+                                container.appendChild(a);
+                            });
+                        }
+                    
+                        window.onload = () => {
+                            loadNotifications();
+                            loadHistory();
+                        };
+                    </script>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Dashboard Right side -->
+        <section class="dashboard-right">
+            <!-- Application form -->
+            <div class="applicationForm">
+                <!-- Application form's icon and title -->
+                <div class="card"><i class="fa fa-file-text-o"></i> DOMESTIC / OVERSEAS OUTSTATION TRAVELLING</div>
+
+                <!-- Form, all field is required to be fill in. -->
+                <form action="/submit" method="POST">
+                    <!-- APPLICATION NAME (input type: text) -->
+                    <label for="name">NAME OF APPLICATION:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your Full Name" required />
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- APPLY DATE (input type: date) -->
+                    <label for="applyDate">APPLY DATE:</label>
+                    <input type="date" name="applyDate" id="applyDate" required />
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- SAP ID (input type: text)-->
+                    <label for="sapId">APPLICANT SAP ID:</label>
+                    <input type="text" name="sapId" id="sapId" placeholder="Enter Applicant SAP ID" required />
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- DEPARTMENT (Dropdown) -->
+                    <label for="department">CHOOSE YOUR DEPARTMENT:</label>
+                    <select id="department" name="department" required>
+                        <option value="" disabled selected>Select Department</option>
+                        <option value="ECD">ECD</option>
+                        <option value="Sales and Marketing">Sales & Marketing</option>
+                        <option value="CS">Customer Service</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Operations">Operations</option>
+                        <option value="Documentation">Documentation (Import/Export/counter)</option>
+                        <option value="Kuching">Kuching</option>
+                        <option value="Johor">Johor</option>
+                        <option value="Penang">Penang</option>
+                        <option value="GMD">General Management Department</option>
+                        <option value="Top Management">Top Management</option>
+                    </select>
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- FROM DATES (input type: date)-->
+                    <label for="fromDate">FROM DATE:</label>
+                    <input type="date" name="fromDate" id="fromDate" required />
+
+                    <!-- TO DATE (input type: date) -->
+                    <label for="toDate">TO DATE:</label>
+                    <input type="date" name="toDate" id="toDate" required />
+
+                    <!-- DAYS OF TRAVELLING (input type: number) -->
+                    <label for="daysOfTravel">TOTAL DAYS OF TRAVELLING:</label>
+                    <!-- Will auto calculate using JavaScript, according to the date selected. (Minimum: 1) -->
+                    <input type="number" name="daysOfTravel" id="daysOfTravel" placeholder="Total Days Of Travelling" min="1" required />
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- ACCOMMODATION PAY (input type: radio. Option = Yes / No)-->
+                    <label>ACCOMMODATION PAY BY APPLICANT?</label>
+                    <div class="radio-group">
+                        <input type="radio" id="payYes" name="accomodationPay" value="yes" required />
+                        <label for="payYes">Yes</label>
+                        <input type="radio" id="payNo" name="accomodationPay" value="no" />
+                        <label for="payNo">No</label>
+                    </div>
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- TRANSPORT MODE (input type: radio. Option = By Flight / By Car) -->
+                    <label>TRANSPORTATION MODE:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="flight" name="transport" value="Flight" required />
+                        <label for="flight">By Flight</label>
+                        <input type="radio" id="car" name="transport" value="Car" />
+                        <label for="car">By Car</label>
+                    </div>
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- ADDITIONAL RM50 (input type: radio. Option = Yes / No)-->
+                    <label>
+                        APPLICABLE FOR ADDITIONAL RM50/DAY?
+                        <br>
+                        (ONLY for self-drive within Malaysia, Singapore and South)
+                    </label>
+                    <div class="radio-group">
+                        <input type="radio" id="50Yes" name="additional50" value="Yes" required />
+                        <label for="50Yes">Yes</label>
+                        <input type="radio" id="50No" name="additional50" value="No" />
+                        <label for="50No">No</label>
+                    </div>
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- DESTINATION (input type: text)-->
+                    <label for="destination">DESTINATION:</label>
+                    <input type="text" name="destination" id="destination" placeholder="Enter your Destination" required />
+
+                    <hr style="border: none; border-top: 2px solid #ccc; margin: 20px 0;" /> <!-- Divider line -->
+
+                    <!-- PURPOSE (textarea, 4 rows) -->
+                    <label for="purpose">PURPOSE OF TRAVELLING:</label>
+                    <textarea id="purpose" name="purpose" rows="4" placeholder="Enter your reason" required></textarea>
+
+                    <!-- SUBMIT BUTTON -->
+                    <button class="submitBtn" type="submit">Submit</button>
+                </form>
+
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Remark -->
+    <div class="remark">
+        <!-- Remark icon -->
+        <i class="fa fa-exclamation-triangle icon"></i>
+        <!-- Remark title -->
+        <strong>REMARK:</strong>
+        <!-- Remark message with using (ol, li) -->
+        <ol>
+            <li>
+                The approved travelling form must be submitted to GMD at least 14 days
+                in advance prior to travelling date for smooth travel arrangement.
+            </li>
+            <li>
+                For overnight outstation application which involves travelling allowance claim,
+                hotel claim & other travel expenses claim expected to be paid by applicant,
+                the EA in MAS system must be created prior to the travel date.
+                Travelling form must be uploaded as supporting document.
+            </li>
+        </ol>
+    </div>
+    <!-- JavaScrip -->
+    <script src="/static/script.js"></script>
+
+        <!-- Logout Button Function-->
+        <script>
+            function logout() {
+                window.location.href = "/index.html";
+            }
+            </script>
+    
+        <script>
+            function highlightRequestId(text) {
+            // Regex: '#' followed by 8 or more alphanumeric characters
+            return text.replace(/(#\w{8,})/g, '<span class="request-id">$1</span>');
+        }
+        
+            async function loadNotifications() {
+            const res = await fetch('/api/notifications');
+            const data = await res.json();
+            const container = document.getElementById('notificationList');
+            container.innerHTML = '';
+
+            data.reverse().forEach(item => {
+                console.log("Notification Item:", item);
+                const el = document.createElement('div');
+                el.className = `notification-item ${item.status}`;
+                el.onclick = () => {
+                    window.location.href = `/print.html?id=${item.notice_id}`;
+                     };
+                el.innerHTML = `
+                <i class="fa ${item.status === 'approved' ? 'fa-check-circle' :
+                        item.status === 'rejected' ? 'fa-exclamation-triangle' :
+                            'fa-info-circle'} icon"></i>
+                <div class="notification-content">
+                    <p class="notification-text">${highlightRequestId(item.text)}</p>
+                    <span class="notification-time">${item.time}</span>
+                    <span class="approval-status">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span>
+                </div>
+            `;
+                container.appendChild(el);
+            });
+        }
+            
+            async function loadHistory() {
+                const res = await fetch('/api/history');
+                const data = await res.json();
+                const container = document.getElementById('historyList');
+                container.innerHTML = '';
+            
+                data.forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = 'history-item';
+                    el.onclick = () => {
+                        window.location.href = `/list.html?id=${item.id}`;
+                     };
+                    el.innerHTML = `
+                        <div class="history-icon"><i class="fa ${item.icon}"></i></div>
+                        <div class="history-content">
+                            <p class="history-text">${item.text}</p>
+                            <span class="history-time">${item.time}</span>
+                        </div>`;
+                    container.appendChild(el);
+                });
+            }
+            
+            // Load on page load
+            window.onload = () => {
+                loadNotifications();
+                loadHistory();
+            }
+            </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const fromDate = document.getElementById("fromDate");
+                const toDate = document.getElementById("toDate");
+                const daysOfTravel = document.getElementById("daysOfTravel");
+            
+                function calculateDays() {
+                    const from = new Date(fromDate.value);
+                    const to = new Date(toDate.value);
+            
+                    if (fromDate.value && toDate.value && to >= from) {
+                        const timeDiff = to.getTime() - from.getTime();
+                        const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // +1 to include both dates
+                        daysOfTravel.value = dayDiff;
+                    } else {
+                        daysOfTravel.value = "";
+                    }
+                }
+            
+                fromDate.addEventListener("change", calculateDays);
+                toDate.addEventListener("change", calculateDays);
+            });
+            </script>
+
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+/* Body */
+body {
+    background-image: url('https://scontent.fkul15-1.fna.fbcdn.net/v/t39.30808-6/475583593_636992302047379_6452672050965717306_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=OdBsQxBWE70Q7kNvwG0qpHo&_nc_oc=AdnWFOo1IJw5MUV29-rICTYuVk3LroIMQ-hT9HEv4x3nebjAJIZE2wChhNfmnGHNqY8&_nc_zt=23&_nc_ht=scontent.fkul15-1.fna&_nc_gid=n9JOrEcSsifrqD62bpTTgA&oh=00_AfPXvzzMbRwHeSdkUi3URZShlaAZu1xWTXl3ymk9OaGZ6A&oe=68604F9C');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Optional: semi-transparent dark overlay for readability */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+}
+
+/* Center login box */
+.login-container {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 360px;
+    margin: 20px;
+}
+
+/* Header */
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Input box label */
+label {
+    display: block;
+    margin-top: 15px;
+    color: #444;
+}
+
+/* Input */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+/* Login Button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #3498db;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    background-color: white;
+    appearance: none;
+}
+
+/* Login button hover */
+button:hover {
+    background-color: #4cae4c;
+}
+
+a.btn {
+    display: inline-block;
+    text-align: center;
+    background-color: #3498db;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+a.btn:hover {
+    background-color: #2980b9;
+}

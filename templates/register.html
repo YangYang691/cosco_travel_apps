@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Page title -->
+    <title>Login Page</title>
+    <!-- Css for index.html (Login pages) -->
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='Css/index.css') }}"> -->
+    <link rel="stylesheet" href="/static/Css/index.css">
+    <!-- Css for Mobile view -->
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='Css/frame.css') }}"> -->
+    <link rel="stylesheet" href="/static/Css/frame.css">
+</head>
+<body>
+    <!-- Login Container -->
+    <div class="login-container">
+        <h2>Login</h2>
+        <!-- Register form -->
+        <form action="{{ url_for('register') }}" method="POST">
+            <label for="Department">Department</label>
+            <select id="Department" name="Department" required>
+                <option value="">-- Select Department --</option>
+                <option value="CS">Customer Service - Booking</option>
+                <option value="Documentation">Documentation</option>
+                <option value="EQS">Equipment & Supply Chain</option>
+                <option value="Finance">Finance</option>
+                <option value="GMD">General Management</option>
+                <option value="SM">Sales & Marketing</option>
+                <option value="OP">Operations</option>
+                <option value="Penang">Penang</option>
+                <option value="Kuching">Kuching</option>
+                <option value="Johor">Johor</option>
+                <option value="TM">Top Management</option>
+            </select>
+
+             <!-- Username input box -->
+            <label for="EmpID">Employee ID</label>
+            <input type="text" id="EmpID" name="EmpID" required>
+
+            <!-- Username input box -->
+            <label for="Email">Email</label>
+            <input type="text" id="Email" name="Email" required>
+
+            <!-- Password input box -->
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <!-- Register link styled like a button -->
+            <button type="submit">Register</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+/* Layout */
+.dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Left and Right side layout */
+section,
+aside {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  flex: 1 1 48%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease-in-out;
+}
+
+/* Summary Cards */
+.application-summary-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Application with minimum details */
+.application-summary-card summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem;
+  transition: ease-in-out 0.5s;
+}
+
+.application-summary-card summary:hover {
+ cursor: pointer;
+ background-color: #8ac7f6;
+}
+
+/* Open application with full details */
+.application-summary-card[open] summary {
+  background-color: #e6f2ff;
+}
+
+/* Application details field */
+.card-details .field-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.95rem;
+  margin-right: 2%;
+}
+
+.card-details .field-row strong {
+  flex: 1;
+  color: #333;
+  margin-left: 2%;
+}
+
+.card-details .field-row span {
+  flex: 1;
+  text-align: right;
+  color: #555;
+  font-weight: 500;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Status shown in summary */
+.status-tag {
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Pending */
+.status-tag.pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+/* Approved */
+.status-tag.approved {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+/* Rejected */
+.status-tag.rejected {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Your action */
+.your-action {
+  margin-top: 1rem;
+  margin: 2%;
+  font-weight: bold;
+}
+
+/* Approved */
+.your-action.approved {
+  color: #155724;
+}
+
+/* Rejected */
+.your-action.rejected {
+  color: #721c24;
+}
+
+/* Action Buttons (Approve / Reject) */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem;
+  justify-content: end;
+}
+
+.action-buttons button {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+/* Approve button */
+.approve-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.approve-btn:hover {
+  background-color: #218838;
+}
+
+/* Reject button */
+.reject-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.reject-btn:hover {
+  background-color: #c82333;
+}

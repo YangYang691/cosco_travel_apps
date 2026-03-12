@@ -1,0 +1,10 @@
+# Ignore file
+
+invoice_list_2024.db
+
+# Ignore  folder
+__pycache__
+REPORT/
+UPLOADED/
+upload_i4/
+.qodo

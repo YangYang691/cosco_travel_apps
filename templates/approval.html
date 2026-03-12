@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title -->
+    <title>Approval & Review</title>
+    <!-- Css for approval.html -->
+    <link rel="stylesheet" href="Css/approval.css">
+    <!-- Css for Mobile view and navigation bar -->
+    <link rel="stylesheet" href="Css/frame.css">
+</head>
+
+<body>
+    <!-- Navigation bar -->
+    <header class="navbar">
+        <!-- COSCO logo -->
+        <div class="logo">
+            <img src="https://brandlogos.net/wp-content/uploads/2024/03/cosco-logo_brandlogos.net_t6uiu.png"
+                alt="COSCO Shipping Lines">
+        </div>
+
+        <!-- Menu button for mobile -->
+        <button class="menu-toggle" id="menuToggle">&#9776;</button>
+
+        <!-- Navigation links -->
+        <nav class="nav-links" id="navLinks">
+            <a href="dashboard.html">Home</a>
+            <a href="approval.html" id="approval-link" style="display: none;">Review & Approval</a>
+            <a href="#">Setting</a>
+            <a href="#">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="dashboard">
+
+        <!-- Pending approvals section -->
+        <section>
+            <!-- Title -->
+            <h2>Pending Approvals</h2>
+            <br>
+
+            <!-- Application details -->
+            <details class="application-summary-card">
+                <!-- Applicantion summary with showing minimum details -->
+                <!-- DEMO APPLICATION DATA -->
+                <summary>
+                    John Doe — Destination: Singapore
+                    <span class="status-tag pending">Pending</span>
+                </summary>
+                <!-- Clicked summary will show all the application details -->
+                <div class="card-details">
+                    <div class="field-row"><strong>Apply Date:</strong><span>2025-06-20</span></div>
+                    <div class="field-row"><strong>Applicant SAP ID:</strong><span>12345#@!</span></div>
+                    <div class="field-row"><strong>Department:</strong><span>GMD</span></div>
+                    <div class="field-row"><strong>From:</strong><span>2025-07-01</span></div>
+                    <div class="field-row"><strong>To:</strong><span>2025-07-05</span></div>
+                    <div class="field-row"><strong>Total Days Of Travelling:</strong><span>5</span></div>
+                    <div class="field-row"><strong>Accommodation Pay By Applicant:</strong><span>Yes</span></div>
+                    <div class="field-row"><strong>Transportation Mode:</strong><span>Flight</span></div>
+                    <div class="field-row"><strong>Appicable For Addiional RM50/Day:</strong><span>No</span></div>
+                    <div class="field-row"><strong>Purpose Of Travelling:</strong><span>Client meeting and training</span></div>
+                    <div class="your-action">Awaiting Your Approval</div>
+                    <!-- Approve & Reject button (only for pending approvals section) -->
+                    <div class="action-buttons">
+                        <button class="approve-btn"><i class="fa fa-check"></i> Approve</button>
+                        <button class="reject-btn"><i class="fa fa-times"></i> Reject</button>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Approved/Rejected Section (Read only) -->
+        <aside>
+            <!-- Title -->
+            <h2>Approved/Rejected by You</h2>
+            <br>
+
+            <!-- Applicantion summary with showing minimum details -->
+            <details class="application-summary-card">
+                <!-- Applicantion summary with showing minimum details -->
+                <!-- DEMO APPLICATION DATA -->
+                <summary>
+                    Jane Smith — Destination: Tokyo
+                    <span class="status-tag rejected">Rejected</span>
+                </summary>
+                <!-- Clicked summary will show all the application details -->
+                <div class="card-details">
+                    <div class="field-row"><strong>Apply Date:</strong><span>2025-06-18</span></div>
+                    <div class="field-row"><strong>Applicant SAP ID:</strong><span>67890ABC</span></div>
+                    <div class="field-row"><strong>Department:</strong><span>Finance</span></div>
+                    <div class="field-row"><strong>From:</strong><span>2025-07-10</span></div>
+                    <div class="field-row"><strong>To:</strong><span>2025-07-12</span></div>
+                    <div class="field-row"><strong>Total Days:</strong><span>3</span></div>
+                    <div class="field-row"><strong>Accommodation Pay:</strong><span>No</span></div>
+                    <div class="field-row"><strong>Transportation:</strong><span>Flight</span></div>
+                    <div class="field-row"><strong>Appicable For Addiional RM50/Day:</strong><span>Yes</span></div>
+                    <div class="field-row"><strong>Purpose:</strong><span>Audit session</span></div>
+                    <!-- The action users have selection (Approved / Rejected) -->
+                    <div class="your-action rejected">Your Action: Rejected</div>
+                </div>
+            </details>
+
+            <!-- DEMO APPLICATION DATA -->
+            <details class="application-summary-card">
+                <summary>
+                    Alex Tan — Destination: Shanghai
+                    <span class="status-tag approved">Approved</span>
+                </summary>
+                <div class="card-details">
+                    <div class="field-row"><strong>Apply Date:</strong><span>2025-06-10</span></div>
+                    <div class="field-row"><strong>Applicant SAP ID:</strong><span>A98765</span></div>
+                    <div class="field-row"><strong>Department:</strong><span>Logistics</span></div>
+                    <div class="field-row"><strong>From:</strong><span>2025-07-03</span></div>
+                    <div class="field-row"><strong>To:</strong><span>2025-07-06</span></div>
+                    <div class="field-row"><strong>Total Days:</strong><span>4</span></div>
+                    <div class="field-row"><strong>Accommodation Pay:</strong><span>No</span></div>
+                    <div class="field-row"><strong>Transportation:</strong><span>Flight</span></div>
+                    <div class="field-row"><strong>Appicable For Addiional RM50/Day:</strong><span>Yes</span></div>
+                    <div class="field-row"><strong>Purpose:</strong><span>Supplier audit</span></div>
+                    <div class="your-action approved">Your Action: Approved</div>
+                </div>
+            </details>
+        </aside>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="Script/script.js"></script>
+
+</body>
+
+</html>

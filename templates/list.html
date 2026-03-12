@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>List</title>
+    <link rel="stylesheet" href="/static/Css/list.css" />
+    <link rel="stylesheet" href="/static/Css/frame.css" />
+</head>
+
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <!-- <p>🚀 Flash messages found!</p> Debug -->
+            <ul class="flashes">
+            {% for category, message in messages %}
+                <li class="flash-message {{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <!-- <p>❌ No flash messages</p> Debug -->
+        {% endif %}
+    {% endwith %}
+    <!-- Navigation bar -->
+    <header class="navbar">
+        <!-- COSCO logo image, from the link -->
+        <div class="logo">
+            <img src="https://brandlogos.net/wp-content/uploads/2024/03/cosco-logo_brandlogos.net_t6uiu.png"
+                alt="COSCO Shipping Lines">
+        </div>
+
+        <!-- Menu button for mobile -->
+        <button class="menu-toggle" id="menuToggle">&#9776;</button>
+
+        <!-- Navigation links -->
+        <nav class="nav-links" id="navLinks">
+            <a href="/dashboard.html">Home</a>
+            <a href="/History.html" id="approval-link">History</a>
+            <a href="#" style="display: none;">Setting</a>
+            <div class="dropdown">
+                <a class="dropdown-toggle">My Account</a>
+                <div class="dropdown-menu">
+                    <a href="/reset-password">Reset Password</a>
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- <a class="back-link" href="{{ url_for('dashboard') }}"><i class="fa fa-arrow-left"></i> Back to Home</a> -->
+
+    <main class="dashboard">
+
+        <!-- Content Listing -->
+        <section class="content-list" id="contentList">
+            <h1>Listing</h1>
+        </section>
+
+        <script>
+            const userLevel = 4; // Or pass dynamically based on login in the future
+        
+            async function loadApplications() {
+                const res = await fetch('/api/applications');
+                const data = await res.json();
+                const contentList = document.getElementById('contentList');
+        
+                contentList.innerHTML = ''; // Clear existing content
+        
+                data.forEach((item) => {
+                    const div = document.createElement('div');
+                    div.className = 'item';
+        
+                    const currentStatus = parseInt(item.status.split('/')[0]); // "0" from "0/3"
+                    // const showApprovalButtons = userLevel > 1 && currentStatus === (userLevel - 2);
+                    const showApprovalButtons = true;  // <-- testing only
+
+        
+                    div.innerHTML = `
+                        <h3 class="flex-row">
+                            <span>Name - ${item.name}</span>
+                            <span>Destination - ${item.destination}</span>
+                        </h3>
+                        <p>Status - ${item.status}</p>
+                        <div class="item-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="tag">${formatDaysAgo(item.created_at)}</span>
+                            <div class="button-group" style="display: flex; gap: 0.5rem;">
+                                ${showApprovalButtons ? `
+                                    <button class="approve-btn" onclick="handleApproval(${item.id})">Approve</button>
+                                    <button class="reject-btn" onclick="handleRejection(${item.id})">Reject</button>
+                                ` : ''}
+                                <a href="print.html?id=${item.id}" class="view-btn">View</a>
+                            </div>
+                        </div>
+                    `;
+        
+                    contentList.appendChild(div);
+                });
+            }
+        
+            function formatDaysAgo(created_at) {
+                const createdDate = new Date(created_at);
+                const now = new Date();
+                const diffTime = Math.abs(now - createdDate);
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+            }
+        
+            window.onload = loadApplications;
+        </script>
+
+        <script>
+            async function handleApproval(appId) {
+                const res = await fetch(`/api/application/${appId}/approve`, {
+                    method: 'POST'
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert("Application approved.");
+                    window.location.href = data.redirect_url;
+                    loadApplications(); // Refresh updated list
+                } else {
+                    alert("Approval failed: " + data.message);
+                }
+            }
+
+            async function handleRejection(appId) {
+                const confirmReject = confirm("Are you sure you want to reject this application?");
+                if (!confirmReject) return;
+
+                const res = await fetch(`/api/application/${appId}/reject`, {
+                    method: 'POST'
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert("Application rejected.");
+                    loadApplications(); // Refresh updated list
+                } else {
+                    alert("Rejection failed: " + data.message);
+                }
+            }
+        </script>  
+
+    </main>
+
+</body>
+
+</html>

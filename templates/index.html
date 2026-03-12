@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Page title -->
+    <title>Login Page</title>
+    <!-- Css for index.html (Login pages) -->
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='Css/index.css') }}"> -->
+    <link rel="stylesheet" href="/static/Css/index.css">
+    <!-- Css for Mobile view -->
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='Css/frame.css') }}"> -->
+    <link rel="stylesheet" href="/static/Css/frame.css">
+</head>
+<body>
+    <!-- Login Container -->
+    <div class="login-container">
+        <h2>Login</h2>
+        <!-- Login form -->
+        <form action="{{ url_for('login') }}" method="POST">
+            <!-- Username input box -->
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+
+            <!-- Password input box -->
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <!-- Login button -->
+            <button type="submit">Login</button>
+            <!-- Register link styled like a button -->
+            <button type="button" onclick="window.location.href='{{ url_for('register') }}'">Register</button>
+        </form>
+    </div>
+</body>
+</html>

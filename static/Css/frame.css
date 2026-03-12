@@ -1,0 +1,123 @@
+/* For all pages */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* body background color & font color for all pages */
+body {
+  background-color: #f5f7fac2;
+  color: #2c3e50;
+}
+
+/* Navigation bar design for all pages */
+.navbar {
+  background-color: whitesmoke;
+  color: black;
+  padding: 0.5% 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo in navigation bar */
+.navbar img {
+  width: 80px;      
+  height: auto;      
+  object-fit: cover; 
+  border-radius: 8px; 
+}
+
+/* Link in navigation bar */
+.nav-links a {
+  color: black;
+  margin-left: 1.5rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Link in navigation bar (Hover) */
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+/* The menu (buger) button for navegation in MOBILE VIEW */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #2c3e50;
+}
+
+/* Responsive for mobile */
+@media (max-width: 480px) {
+  /* Dashboard layout */
+  .dashboard {
+    flex-direction: column;
+  }
+
+  /* Login container (index.html) */
+  .login-container {
+        padding: 30px 20px;
+    }
+
+    /* input layout for login page (index.html) */
+    input[type="text"],
+    input[type="password"],
+    button {
+        font-size: 14px;
+    }
+
+    /* header layout */
+    h2 {
+        font-size: 22px;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Navigation bar layout */
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  /* Menu button (buger) */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Link in navigation bar */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  /* Left and right side for approval.html */
+  section,
+  aside {
+    flex: 1 1 100%;
+    padding: 1rem;
+  }
+}
